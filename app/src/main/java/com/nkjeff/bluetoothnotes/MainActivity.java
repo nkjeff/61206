@@ -269,7 +269,7 @@ public class MainActivity extends Activity {
             target.put("title", title);
             target.put("content", body);
             target.put("updatedAt", System.currentTimeMillis());
-            target.put("deviceId", getDeviceId());
+            target.put("deviceId", getLocalDeviceId());
             target.put("deleted", false);
         } catch (JSONException error) {
             toast("保存失败：" + error.getMessage());
@@ -308,7 +308,7 @@ public class MainActivity extends Activity {
                 try {
                     current.put("deleted", true);
                     current.put("updatedAt", System.currentTimeMillis());
-                    current.put("deviceId", getDeviceId());
+                    current.put("deviceId", getLocalDeviceId());
                 } catch (JSONException ignored) {
                 }
                 break;
@@ -335,7 +335,7 @@ public class MainActivity extends Activity {
         getPreferences(0).edit().putString(NOTES_KEY, notes.toString()).apply();
     }
 
-    private String getDeviceId() {
+    private String getLocalDeviceId() {
         String id = getPreferences(0).getString(DEVICE_KEY, null);
         if (id == null || id.isEmpty()) {
             id = UUID.randomUUID().toString();
